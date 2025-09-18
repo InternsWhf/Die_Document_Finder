@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DIE DOCUMENT FINDER</title>
+  <link rel="stylesheet" href="assets/css/styles.css?v=1" />
+</head>
+<body>
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="left"></div>
+
+    <div class="brand">
+      <img src="assets/img/logo.png" class="logo-circle" alt="" />
+      <span class="company-name-strong">Western Heat and Forge Pvt Ltd.</span>
+    </div>
+
+    <div class="right">
+      <div class="toggle-wrap">
+        <label class="switch">
+          <input id="themeToggle" type="checkbox" aria-label="Toggle theme" />
+          <span class="track"><span class="thumb"></span></span>
+        </label>
+        <div class="toggle-labels">
+          <span>Dark</span><span>Light</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero heading -->
+  <section class="hero">
+    <h1 class="page-title">DIE DOCUMENT FINDER</h1>
+    <p class="subtitle">Search die related documents with optional Company and Category filters.</p>
+  </section>
+
+  <!-- Filters -->
+  <section class="filters">
+    <div class="field">
+      <label>Customer</label>
+      <select id="customerSelect"><option value="All">All Customers</option></select>
+    </div>
+    <div class="field">
+      <label>Die Number</label>
+      <input id="dieInput" type="text" placeholder="Enter die number" />
+    </div>
+    <div class="field">
+      <label>Category</label>
+      <select id="categorySelect">
+        <option value="Both">Both</option>
+        <option value="Forging">Forging</option>
+        <option value="Machining">Machining</option>
+      </select>
+    </div>
+    <button id="searchBtn" class="btn primary">Search</button>
+  </section>
+
+  <!-- Status + Pager -->
+  <section class="results-head">
+    <div id="status" class="status">Showing 0 folders</div>
+    <div class="pager">
+      <label>Page size</label>
+      <select id="pageSize"><option>25</option><option>50</option><option>100</option></select>
+      <button id="prevPage" class="btn">◀</button>
+      <span id="pageInfo">1 / 1</span>
+      <button id="nextPage" class="btn">▶</button>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="table-wrap">
+    <table id="results" class="table">
+      <thead>
+        <tr>
+          <th>Folder</th>
+          <th>Status</th>
+          <th>Count</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="parentRows"></tbody>
+    </table>
+
+    <div id="empty" class="empty hidden">
+      <div class="empty-icon">🔎</div>
+      <div class="empty-text">Start by typing a die number and click Search.</div>
+    </div>
+  </section>
+
+  <script>
+    // Theme toggle (Dark/Light) — persists to localStorage
+    (function () {
+      const html = document.documentElement;
+      const toggle = document.getElementById('themeToggle');
+
+      // initial: prefer saved theme, else keep current data-theme
+      const saved = localStorage.getItem('ddf-theme');
+      const initial = saved || html.getAttribute('data-theme') || 'dark';
+      html.setAttribute('data-theme', initial);
+      toggle.checked = initial === 'light';
+
+      toggle.addEventListener('change', () => {
+        const mode = toggle.checked ? 'light' : 'dark';
+        html.setAttribute('data-theme', mode);
+        localStorage.setItem('ddf-theme', mode);
+      });
+    })();
+  </script>
+
+  <script src="assets/js/app.js?v=1"></script>
+</body>
+</html>
